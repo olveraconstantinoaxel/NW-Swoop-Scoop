@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e9c46a" opacity="0.25" rx="12"/>
+  <rect x="60" y="80" width="280" height="140" fill="#f6f3ee" stroke="#2d6a4f" stroke-width="3" rx="8" opacity="0.9"/>
+  <line x1="120" y1="200" x2="280" y2="200" stroke="#40916c" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="200" cy="130" r="28" fill="#1b4332" opacity="0.35"/>
+  <text x="200" y="255" text-anchor="middle" fill="#1b4332" font-family="system-ui,sans-serif" font-size="13" opacity="0.6">Replace with your photo</text>
+</svg>

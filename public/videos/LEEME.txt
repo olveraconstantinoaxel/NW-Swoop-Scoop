@@ -1,0 +1,23 @@
+VIDEO DE FONDO DEL HERO
+========================
+
+1) Coloca tu archivo de video AQUÍ en esta carpeta (public/videos/).
+
+2) Nombre recomendado:  hero-background.mp4
+
+3) En src/site.config.ts ya está configurado:
+   heroVideoSrc: "/videos/hero-background.mp4"
+
+   Si usas otro nombre, cambia solo esa línea.
+
+4) Formatos: MP4 (H.264) funciona en casi todos los navegadores.
+   Mantén el archivo razonable en peso (p. ej. 5–15 MB) para que cargue rápido.
+
+5) (Opcional) Imagen poster mientras carga el video:
+   Guarda una captura JPG en:  public/images/hero-video-poster.jpg
+   Si no existe, el hero sigue viéndose bien gracias al degradado de fondo.
+
+Dónde descargar clips de prueba (solo derechos claros):
+- Pexels: https://www.pexels.com/search/videos/dog/
+- Pixabay: https://pixabay.com/videos/search/dog/
+Busca "dog park", "dog yard", "walking dog" y revisa la licencia de cada clip.

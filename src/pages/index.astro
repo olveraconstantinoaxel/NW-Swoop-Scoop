@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/react/SiteHeader";
+import Hero from "../components/react/Hero";
+import TrustStrip from "../components/react/TrustStrip";
+import ServicesSection from "../components/react/ServicesSection";
+import WhyUsSection from "../components/react/WhyUsSection";
+import Gallery from "../components/react/Gallery";
+import ReviewsSection from "../components/react/ReviewsSection";
+import EcoSection from "../components/react/EcoSection";
+import AreaSection from "../components/AreaSection.astro";
+import CtaSection from "../components/CtaSection.astro";
+import SiteFooter from "../components/react/SiteFooter";
+import { siteConfig } from "../site.config";
+---
+
+<Layout
+  title={`${siteConfig.name} | Pet Waste Removal | Portland, Oregon`}
+  description={siteConfig.description}
+>
+  <SiteHeader client:load />
+  <main id="main">
+    <Hero />
+    <TrustStrip />
+    <ServicesSection />
+    <WhyUsSection />
+    <Gallery />
+    <ReviewsSection />
+    <EcoSection />
+    <AreaSection />
+    <CtaSection />
+  </main>
+  <SiteFooter />
+</Layout>

@@ -1,0 +1,22 @@
+---
+import ContactForm from "./react/ContactForm";
+import PhoneChannels from "./react/PhoneChannels";
+---
+
+<section class="section cta-band" id="contact" data-reveal="true">
+  <div class="wrap cta-stack">
+    <div class="cta-inner">
+      <div>
+        <h2>Ready for a cleaner yard?</h2>
+        <p>
+          Tell us about your dogs, yard size, and how often you’d like visits.
+          We’ll give you an honest estimate—no obligation.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <PhoneChannels client:load variant="cta" />
+      </div>
+    </div>
+    <ContactForm client:load />
+  </div>
+</section>
