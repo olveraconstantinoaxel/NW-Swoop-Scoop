@@ -2,6 +2,8 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import { loadEnv } from "vite";
 
+import cloudflare from "@astrojs/cloudflare";
+
 // Define PUBLIC_SITE_URL in .env (e.g. https://tudominio.com) so Astro can emit
 // import.meta.env.SITE, canonical URLs, and Open Graph links correctly.
 //
@@ -15,4 +17,5 @@ const env = loadEnv(mode, process.cwd(), "");
 export default defineConfig({
   site: env.PUBLIC_SITE_URL || undefined,
   integrations: [react()],
+  adapter: cloudflare()
 });
