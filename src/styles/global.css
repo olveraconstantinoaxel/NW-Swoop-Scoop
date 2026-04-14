@@ -123,7 +123,54 @@ a:hover {
   z-index: 50;
   background: rgba(246, 243, 238, 0.92);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    backdrop-filter 0.28s ease;
+}
+
+/* After scroll: slimmer bar, lighter glass — same links & phone, less visual weight */
+.site-header--scrolled {
+  background: rgba(246, 243, 238, 0.72);
+  backdrop-filter: blur(16px) saturate(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05);
+  border-bottom-color: rgba(216, 224, 217, 0.45);
+  box-shadow: 0 4px 20px rgba(27, 67, 50, 0.06);
+}
+
+.site-header--scrolled .header-inner {
+  padding: 0.5rem 0;
+  gap: 0.65rem;
+}
+
+.site-header--scrolled .logo {
+  font-size: 1.05rem;
+}
+
+.site-header--scrolled .logo-img {
+  width: 36px;
+  height: 36px;
+}
+
+.site-header--scrolled .site-nav a {
+  font-size: 0.94rem;
+}
+
+.site-header--scrolled .nav-cta {
+  padding: 0.38rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.site-header--scrolled .phone-channels__tel {
+  font-size: 0.92rem;
+}
+
+.site-header--scrolled .phone-channels__icon {
+  width: 32px;
+  height: 32px;
 }
 
 .header-inner {
@@ -135,6 +182,7 @@ a:hover {
   gap: 1rem;
   padding: 0.85rem 0;
   flex-wrap: wrap;
+  transition: padding 0.28s ease, gap 0.28s ease;
 }
 
 .logo {
@@ -146,6 +194,7 @@ a:hover {
   font-size: 1.15rem;
   color: var(--color-accent-dark);
   text-decoration: none;
+  transition: font-size 0.28s ease, color 0.2s ease;
 }
 
 .logo:hover {
@@ -158,6 +207,7 @@ a:hover {
   flex-shrink: 0;
   display: block;
   object-fit: contain;
+  transition: width 0.28s ease, height 0.28s ease;
 }
 
 /* Teléfono + WhatsApp + SMS */
@@ -174,6 +224,7 @@ a:hover {
   color: var(--color-accent-dark);
   text-decoration: none;
   white-space: nowrap;
+  transition: font-size 0.28s ease, color 0.2s ease;
 }
 
 .phone-channels__tel:hover {
@@ -188,7 +239,11 @@ a:hover {
   height: 36px;
   border-radius: 8px;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    width 0.28s ease,
+    height 0.28s ease;
 }
 
 .phone-channels__icon:hover {
@@ -289,6 +344,7 @@ a:hover {
   font-weight: 500;
   color: var(--color-ink);
   text-decoration: none;
+  transition: font-size 0.28s ease, color 0.2s ease;
 }
 
 .site-nav a:hover {
@@ -300,6 +356,7 @@ a:hover {
   border-radius: 999px;
   background: var(--color-accent);
   color: #fff !important;
+  transition: padding 0.28s ease, font-size 0.28s ease, background 0.2s ease;
 }
 
 .nav-cta:hover {
@@ -336,6 +393,19 @@ a:hover {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .header-inner,
+  .logo,
+  .logo-img,
+  .site-nav a,
+  .nav-cta,
+  .phone-channels__tel,
+  .phone-channels__icon {
+    transition: none;
   }
 }
 
@@ -709,10 +779,12 @@ a:hover {
 
 /* —— Hero video + veil —— */
 .hero--video {
-  min-height: min(88vh, 720px);
+  /* Viewport-relative height on all breakpoints; old min(…, 720px) capped large desktops */
+  min-height: max(28rem, min(90svh, 100dvh));
   display: flex;
   align-items: center;
-  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  padding-block: clamp(1.75rem, 4vh, 3.5rem);
+  padding-inline: 0;
 }
 
 .hero-media {

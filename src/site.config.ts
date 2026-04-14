@@ -37,7 +37,7 @@ export const siteConfig = {
   phoneDisplay: "971-413-0497",
   phoneTel: "+19714130497",
   /** Contact form submissions (FormSubmit) */
-  contactEmail: "olveraconstantinoaxel@gmail.com",
+  contactEmail: "nwswoopscoop@gmail.com",
   addressLine: "Portland, OR 97214",
   /** Logo path under public/images/ (PNG or SVG) */
   logoSrc: "/images/logo.png",

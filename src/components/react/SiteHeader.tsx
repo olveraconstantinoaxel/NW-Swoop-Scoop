@@ -1,14 +1,28 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { siteConfig } from "../../site.config";
 import PhoneChannels from "./PhoneChannels";
 
+const SCROLL_COMPACT_PX = 32;
+
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const toggle = useCallback(() => setOpen((o) => !o), []);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > SCROLL_COMPACT_PX);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${scrolled ? " site-header--scrolled" : ""}`}
+    >
       <div className="header-inner">
         <a className="logo" href="/" onClick={close}>
           <img
